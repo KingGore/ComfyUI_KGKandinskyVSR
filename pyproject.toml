@@ -1,0 +1,19 @@
+[project]
+name = "kg-kandinsky-vsr"
+description = "Kandinsky 6.0 Video Super-Resolution 2.0 in ComfyUI, returning upscaled frames as IMAGE batches."
+version = "1.0.0"
+authors = [{ name = "KingGore" }]
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+classifiers = ["Operating System :: OS Independent", "Environment :: GPU :: NVIDIA CUDA"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/KingGore/ComfyUI_KGKandinskyVSR"
+Documentation = "https://github.com/KingGore/ComfyUI_KGKandinskyVSR#readme"
+"Bug Tracker" = "https://github.com/KingGore/ComfyUI_KGKandinskyVSR/issues"
+
+[tool.comfy]
+PublisherId = "kinggore"
+DisplayName = "KG Kandinsky Video SR"
+requires-comfyui = ">=0.44.0"

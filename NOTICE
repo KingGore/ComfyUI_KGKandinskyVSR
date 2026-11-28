@@ -1,0 +1,51 @@
+ComfyUI_KGKandinskyVSR
+Copyright (C) 2026 KingGore
+Licensed under the GNU General Public License v3.0 (see LICENSE).
+
+This plugin is a derivative of ComfyUI-KandinskySR by PedroMarinhoDev
+(https://github.com/PedroMarinhoDev/ComfyUI-KandinskySR, GPL-3.0):
+
+- kg_kandinsky_vsr/video/ and kg_kandinsky_vsr/kernels/ are the video side of that
+  plugin's kandinsky_sr/ package, copied under a package name of their own and
+  adapted (imports, node registration: "Load Kandinsky Video SR Models" is shipped
+  here as "KG Load Kandinsky Video SR Models").
+- nodes/kg_kandinsky_video_sr.py is the author's KG Kandinsky Video SR Upscale node,
+  built on that plugin's video pipeline: it runs the same inference and returns the
+  upscaled frames as an IMAGE batch instead of encoding a video file.
+- tools/convert_*.py are the video model conversion tools of that plugin.
+
+The original NOTICE follows. The parts it lists keep their own licences.
+
+---
+
+ComfyUI-KandinskySR
+Copyright (C) 2026 PedroMarinhoDev
+Licensed under the GNU General Public License v3.0 (see LICENSE), like ComfyUI, whose code it imports, except for
+the parts listed below, which keep their own licences.
+
+1. Kandinsky 6.0 Video Super-Resolution (kandinskylab)
+   https://github.com/kandinskylab/kandinsky-video-sr
+   MIT License (see LICENSE-MIT). Copyright (c) 2026 kandinskylab.
+
+   The video side is reimplemented on ComfyUI's operations after the release's code, keeping the released parameter
+   names so the converted weights load as they are:
+   - kandinsky_sr/video/model.py: the SR transformer (core/components/model/dit.py, nn.py)
+   - kandinsky_sr/video/nabla.py: the NABLA sparse attention masks (core/components/model/utils.py, nn.py)
+   - kandinsky_sr/video/sampler.py: the degraded start latent and the pi-Flow sampler (core/algo/)
+   - kandinsky_sr/video/pipeline.py: frame handling, tiling, stitching (pipeline/)
+   - kandinsky_sr/video/kvae.py: the KVAE 3D 2.0 video VAE (core/components/video_kvae/)
+   - kandinsky_sr/video/latent_upscaler.py: the latent upscalers (core/components/latent_upscaler/)
+   - tools/convert_vsr_dit.py, tools/convert_kvae.py, tools/convert_latent_upscaler.py read the release's Diffusers
+     bundle layout and configs.
+
+2. ComfyUI-ReCaVSR (PedroMarinhoDev), GPL-3.0
+   https://github.com/PedroMarinhoDev/ComfyUI-ReCaVSR
+   - kandinsky_sr/video/video_io.py is adapted from recavsr/video_io.py (streamed video input and output).
+
+The model weights are not part of this repository:
+
+- Kandinsky 6.0 VSR 2.0, MIT: https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers
+- the same as single ComfyUI files (bf16 and int8 ConvRot transformers, the KVAE, the latent upscalers):
+  https://huggingface.co/PedroMarinhoDev/Kandinsky-SR-ComfyUI
+
+This project is not affiliated with kandinskylab or with ComfyUI-KandinskySR.
